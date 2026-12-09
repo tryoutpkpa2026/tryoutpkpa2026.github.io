@@ -4,6 +4,7 @@
  * dan juga menampilkan aplikasi jika file Index/Data ada di proyek ini.
  * Jalankan fungsi setup() sekali dari editor sebelum deploy.
  */
+var SHEET_ID = '13eX7R2Ya4oj8sOaHiWeTD7pJghZVCbMDgP6WRK4ggdQ'; // Google Sheet "Tryout PKPA - Papan Skor"
 var SHEET = 'Skor';
 var HEAD = ['Nama', 'Kunci nama', 'PIN (hash)', 'Terbaik', 'Rata-rata', 'Jumlah tryout', 'Nilai terakhir', 'Total soal', 'Diperbarui'];
 
@@ -47,7 +48,7 @@ function setup() {
 }
 
 function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SHEET_ID);
   var sh = ss.getSheetByName(SHEET);
   if (!sh) {
     sh = ss.insertSheet(SHEET);
