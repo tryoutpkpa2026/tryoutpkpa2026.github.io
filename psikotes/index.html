@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Psikotes</title>
+<meta name="claude:search" content="Aplikasi latihan psikotes rekrutmen kerja dan CPNS: TIU analogi gambar, PAPI Kostick, CBI, TIU verbal-numerik, dan TKP, dengan mode ujian bertimer dan mode latihan berpembahasan. Setelah mengerjakan, muncul laporan ala psikolog perekrut: kekuatan, kelemahan, tanda bahaya, saran, dan latihan susulan. Tampilannya seperti lembar jawaban komputer (LJK) dengan bulatan nomor soal, plus generator soal gambar tanpa batas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA: ruang tes psikologi — lembar LJK merah, pensil hitam, map laporan psikolog biru tua. Public Sans. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#12161c);--soft:light-dark(#efe9df,#1e232b);--card:light-dark(#fffdf9,#192029);--ink:light-dark(#22262d,#e1e5ea);--mut:light-dark(#5b6270,#9ba3af);--line:light-dark(#e4dacd,#2e3540);--ljk:light-dark(#cf3f26,#ff7d5e);--band:light-dark(#14324a,#1d3d58);--ok:light-dark(#15803d,#4ccb8a);--bad:light-dark(#c0322a,#ff6e64);--ragu:light-dark(#b7791f,#f2b636);--mid:light-dark(#2f6f9f,#6fb0e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .45em}h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}h2{font-size:23px;font-weight:800}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.p{background:var(--ljk);border-color:var(--ljk);color:#fff}.btn.d{background:var(--band);border-color:var(--band);color:#fff}
+:focus-visible{outline:3px solid var(--ljk);outline-offset:2px}
+.mut{color:var(--mut)}.small{font-size:13px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:#fff;padding:0 max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:60px}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:50%;border:2.5px solid #ff8a6d;background:radial-gradient(circle,#ff8a6d 45%,transparent 47%)}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+nav a{color:#c9d6e6;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;white-space:nowrap;display:flex;align-items:center;text-decoration:none;flex:none}
+nav a.on{color:#fff;background:#ffffff1f}
+@media(max-width:640px){nav{margin-left:0;width:100%}.top{padding-top:8px}}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+</style>
+<header class="top"><div class="logo"><i></i>Latihan Psikotes</div>
+<nav id="nav"><a href="#beranda" data-r="beranda">Beranda</a><a href="#gambar" data-r="gambar">Latihan gambar</a><a href="#panduan" data-r="panduan">Trik &amp; panduan</a><a href="#riwayat" data-r="riwayat">Riwayat</a><a href="#bank" data-r="bank">Bank soal</a></nav></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:stretch}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.packs{display:grid;gap:10px}
+.pk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.pk:hover{border-color:var(--ljk)}.pk.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pk .ic{width:44px;height:44px;border-radius:50%;border:2px solid var(--ljk);display:grid;place-items:center;color:var(--ljk);font-weight:800;font-size:13px}
+.pk b{display:block}.pk span{font-size:13px;color:var(--mut)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{flex:1;text-align:center;cursor:pointer;padding:10px 6px;font-weight:600;font-size:14px;position:relative}
+.seg input{position:absolute;opacity:0}.seg label:has(input:checked){background:var(--ink);color:var(--bg)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin:14px 0}
+select,input[type=number],textarea{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.prof{background:var(--band);color:#fff;border-radius:16px;padding:clamp(18px,2.6vw,28px)}
+.prof h2{color:#fff}.prof .mut{color:#b9c8d8}
+.pr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:12px 0;font-size:14px}
+.trk{height:12px;background:#ffffff22;border-radius:99px;overflow:hidden}.trk i{display:block;height:100%;border-radius:99px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.memo{background:#ffffff14;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:15px}
+.memo li{margin:4px 0}
+</style>
+<main class="wrap" id="app"><p class="mut">Memuat bank soal…</p></main>
+
+<style>
+.exbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px)}
+.timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.timer.warn{color:var(--bad)}
+.prog{flex:1 1 140px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media(max-width:920px){.ex{grid-template-columns:minmax(0,1fr)}.ljk{max-height:30vh}.exbar .timer{font-size:20px}}
+#qbox{background:var(--card);border:1.5px solid var(--line);border-top:6px solid var(--ljk);border-radius:16px;padding:clamp(16px,2.6vw,30px)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ljk);white-space:nowrap}
+.qtext{font-size:19px;line-height:1.7;max-width:70ch;margin:0 0 18px}
+.ana{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:center;margin-bottom:18px}
+.ana .lab{font-size:12px;font-weight:700;color:var(--mut);text-align:center;margin-bottom:4px}
+.tile{aspect-ratio:3/2;background:#fff no-repeat;background-size:800% 100%;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center}
+.tile svg{width:100%;height:100%}
+.tile.q{background:var(--soft);font-size:34px;font-weight:800;color:var(--ljk)}
+.ana .gap{grid-column:span 1}
+.fopts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.ana{grid-template-columns:repeat(2,minmax(0,1fr))}.fopts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fo{padding:6px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;gap:4px;text-align:center;font-weight:800;color:var(--ljk)}
+.fo.sel{border-color:var(--ink);color:var(--ink)}.fo.ok{border-color:var(--ok);color:var(--ok)}.fo.bad{border-color:var(--bad);color:var(--bad)}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;margin-bottom:10px;font-size:17px;line-height:1.55}
+.opt .l{width:36px;height:36px;border-radius:50%;border:2px solid var(--ljk);display:grid;place-items:center;font-weight:800;color:var(--ljk)}
+.opt.sel{border-color:var(--ink)}.opt.sel .l{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.ok{border-color:var(--ok)}.opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad)}.opt.bad .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.nav2 .sp{flex:1}
+.btn.on{border-color:var(--ragu);color:var(--ragu)}
+.ljk{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;max-height:58vh;overflow:auto;padding:4px}
+.bub{width:38px;height:38px;border-radius:50%;border:2px solid var(--ljk);background:transparent;font-size:12px;font-weight:700;color:var(--ljk);cursor:pointer;font-variant-numeric:tabular-nums}
+.bub.a{background:var(--ink);border-color:var(--ink);color:var(--bg)}.bub.r{box-shadow:0 0 0 3px var(--ragu)}.bub.c{outline:3px solid var(--ink);outline-offset:2px}
+.bub.ok{background:var(--ok);border-color:var(--ok);color:#fff}.bub.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px;background:var(--soft)}
+.fb p{margin:.35em 0}.fb b.ok{color:var(--ok)}.fb b.bad{color:var(--bad)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+.big{min-height:120px;padding:18px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;font-size:18px;line-height:1.5;display:grid;gap:8px;align-content:start}
+.big .l{font-weight:800;color:var(--ljk);font-size:14px}.big.sel{border-color:var(--ink);background:var(--soft)}
+</style>
+
+<style>
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;background:var(--band);color:#fff;border-radius:18px;padding:clamp(20px,4vw,38px)}
+@media(max-width:640px){.rhead{grid-template-columns:minmax(0,1fr)}}
+.score{font-size:clamp(68px,13vw,120px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.score small{font-size:.3em;font-weight:600;opacity:.7}
+.pill{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:12px}
+.kv b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kv span{font-size:13px;opacity:.78}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.bars .br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:9px 0}
+.track{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;position:relative}.track i{display:block;height:100%;border-radius:99px}
+.track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5}
+.grp{font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 2px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+.flag{border-left:5px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px}
+.flag.w{border-color:var(--ragu);background:color-mix(in srgb,var(--ragu) 10%,transparent)}
+.flag.g{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.rv{border:1.5px solid var(--line);border-left-width:6px;border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card)}
+.rv.okk{border-left-color:var(--ok)}.rv.badd{border-left-color:var(--bad)}.rv.empt{border-left-color:var(--mut)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.aibox{white-space:pre-wrap;line-height:1.7;font-size:15.5px;background:var(--soft);border-radius:12px;padding:16px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:60;font-weight:600;max-width:90vw}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:50;padding:16px}.modal .card{max-width:460px;width:100%}
+.gd h3{margin-top:18px}.gd li{margin:6px 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rules div{background:var(--soft);border-radius:12px;padding:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+const fmt=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0')};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* ---------- penyimpanan: db Claude bila ada, cadangan localStorage ---------- */
+const store={db:null,
+ async init(){try{if(window.claude?.use){this.db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))])}}catch{this.db=null}},
+ async list(col){const loc=LS.get('psi_'+col,[]);if(!this.db)return loc;
+  try{const s=await this.db.collection(col).get();const out=s.docs.map(d=>({...d.data()}));const ids=new Set(out.map(x=>x.id));
+   for(const x of loc)if(!ids.has(x.id)){out.push(x);this.put(col,x)}LS.set('psi_'+col,[]);return out}catch{return loc}},
+ async put(col,obj){if(this.db){try{await this.db.doc(col+'/'+obj.id).set(JSON.parse(JSON.stringify(obj)));return}catch{}}
+  const a=LS.get('psi_'+col,[]).filter(x=>x.id!==obj.id);a.push(obj);LS.set('psi_'+col,a)},
+ async del(col,id){if(this.db){try{await this.db.doc(col+'/'+id).delete()}catch{}}LS.set('psi_'+col,LS.get('psi_'+col,[]).filter(x=>x.id!==id))}};
+
+let BANK={packs:[]},EXTRA=[],HIST=[],S=null,TICK=null;
+const packs=()=>[...BANK.packs,...EXTRA];
+const packById=id=>packs().find(p=>p.id===id);
+
+/* ---------- data penafsiran ---------- */
+const POS={
+ umum:{n:'Umum (BUMN / CPNS)',hi:['N','G','A','E','W','C'],lo:[]},
+ mkt:{n:'Marketing / CMO',hi:['S','A','T','V','I','Z','O'],lo:['W']},
+ col:{n:'Collection / Remedial',hi:['K','E','G','N','I','T','V'],lo:['O']},
+ ca:{n:'Credit Analyst / Surveyor',hi:['D','C','R','W','E','N'],lo:['Z']},
+ adm:{n:'Admin / Operasional',hi:['C','D','W','N','E','F'],lo:['Z','K']},
+ cs:{n:'Customer Service',hi:['S','O','E','B','F'],lo:['K']}};
+const FX={
+N:['Kebutuhan menuntaskan tugas','Tekun menyelesaikan apa yang dimulai','Mudah meninggalkan tugas setengah jalan'],
+G:['Peran pekerja keras','Siap bekerja keras dan lama','Kurang tahan beban kerja tinggi'],
+A:['Kebutuhan berprestasi','Ambisius dan punya target','Kurang terdorong mengejar target'],
+L:['Peran pemimpin','Nyaman memimpin orang lain','Lebih nyaman dipimpin'],
+P:['Kebutuhan mengatur orang lain','Senang mengarahkan dan mengontrol','Tidak suka mengatur orang'],
+I:['Mudah mengambil keputusan','Cepat dan berani memutuskan','Ragu dan lambat memutuskan'],
+T:['Tempo kerja (sibuk)','Bergerak cepat, suka sibuk','Tempo kerja lambat'],
+V:['Semangat dan tenaga fisik','Energik, tahan kerja lapangan','Kurang suka aktivitas fisik'],
+X:['Kebutuhan diperhatikan','Ingin tampil dan dikenal','Tidak mencari sorotan'],
+S:['Pergaulan sosial','Luwes, mudah bergaul','Cenderung menjaga jarak'],
+B:['Kebutuhan diterima kelompok','Senang kerja tim','Lebih mandiri dari kelompok'],
+O:['Kebutuhan kedekatan','Hangat, butuh hubungan dekat','Hubungan kerja lugas'],
+R:['Tipe teoretis/perencana','Berpikir dan merencanakan dulu','Spontan, kurang perencanaan'],
+D:['Minat pada detail','Teliti hingga hal kecil','Kurang teliti pada detail'],
+C:['Keteraturan','Rapi dan terorganisasi','Kurang teratur'],
+Z:['Kebutuhan perubahan','Suka hal baru, cepat bosan rutinitas','Nyaman dengan rutinitas'],
+E:['Pengendalian emosi','Tenang, emosi terkendali','Emosi mudah terlihat'],
+K:['Ketegasan/agresivitas','Tegas, berani konfrontasi','Menghindari konflik'],
+F:['Dukungan pada atasan','Loyal dan mendukung atasan','Kurang memperhatikan atasan'],
+W:['Kebutuhan aturan & arahan','Patuh aturan, suka arahan jelas','Mandiri, tidak suka diatur']};
+const FGRP=[['Arah kerja','NGA'],['Kepemimpinan','LPI'],['Aktivitas','TV'],['Pergaulan','XSBO'],['Gaya kerja','RDC'],['Temperamen','ZEK'],['Kepatuhan','FW']];
+const CBIS={D:'Keandalan kerja',A:'Kontrol emosi & agresi',N:'Sikap terhadap alkohol & narkoba',J:'Kejujuran',K:'Etika komputer & aset kantor',P:'Etika interpersonal & pelecehan'};
+const KRITIS='NJKP';
+
+/* ---------- generator soal gambar ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const BASE={flag:[[-0.15,0.8],[-0.15,-0.8],[0.6,-0.5],[-0.15,-0.2]],L:[[-0.5,-0.8],[-0.5,0.7],[0.6,0.7],[0.6,0.35],[-0.15,0.35],[-0.15,-0.8]],arrow:[[-0.75,0.15],[0.25,0.15],[0.25,0.45],[0.8,0],[0.25,-0.45],[0.25,-0.15],[-0.75,-0.15]],rtri:[[-0.6,0.6],[0.6,0.6],[-0.6,-0.6]],boot:[[-0.4,-0.8],[0.05,-0.8],[0.05,0.3],[0.7,0.3],[0.7,0.75],[-0.4,0.75]]};
+const polyPts=n=>Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[0.75*Math.cos(a),0.75*Math.sin(a)]});
+const key=f=>JSON.stringify(f);
+function figSVG(f){
+ const sc=(f.s||1)*38;let body='';
+ const tr=p=>{let[x,y]=p;if(f.m)x=-x;const a=(f.r||0)*Math.PI/180,X=x*Math.cos(a)-y*Math.sin(a),Y=x*Math.sin(a)+y*Math.cos(a);return[(X*sc).toFixed(1),(Y*sc).toFixed(1)]};
+ const fill=f.f?'currentColor':'none';
+ if(f.k==='dots'){const n=f.n,cols=n<=3?n:Math.ceil(n/2),rows=n<=3?1:2;let i=0;for(let r=0;r<rows;r++)for(let c=0;c<cols&&i<n;c++,i++){const x=(c-(cols-1)/2)*22,y=(r-(rows-1)/2)*22;body+=`<circle cx="${x}" cy="${y}" r="${f.f?6:5.5}" fill="${f.f?'currentColor':'none'}" stroke="currentColor" stroke-width="2.4"/>`}}
+ else{const pts=(f.k==='poly'?polyPts(f.p):BASE[f.k]).map(tr);body=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${fill}" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>`}
+ if(f.mk==='dot')body+=`<circle cx="0" cy="0" r="5" fill="${f.f?'#fff':'currentColor'}"/>`;
+ if(f.mk==='bar')body+=`<line x1="-40" y1="0" x2="40" y2="0" stroke="currentColor" stroke-width="2.4"/>`;
+ let clip='';if(f.h){const H={L:'-75 -50 75 100',R:'0 -50 75 100',T:'-75 -50 150 50',B:'-75 0 150 50'}[f.h].split(' ');clip=`<clipPath id="c_${f.h}"><rect x="${H[0]}" y="${H[1]}" width="${H[2]}" height="${H[3]}"/></clipPath>`;const id=clip.match(/id="(.+?)"/)[1];body=`<g clip-path="url(#${id})">${body}</g>`}
+ return `<svg viewBox="-75 -50 150 100" style="color:#22262d">${clip}${body}</svg>`}
+const RULES={
+ 'Rotasi':{gen(){const d=pick([90,-90,180]);return{d,ap:f=>({...f,r:((f.r||0)+d+360)%360}),pola:`Gambar diputar ${d===180?'180°':'90° '+(d>0?'searah':'berlawanan arah')+' jarum jam'}.`,alt:[f=>({...f,r:((f.r||0)-d+360)%360}),f=>({...f,m:!f.m}),f=>({...f,m:!f.m,r:((f.r||0)+d+360)%360}),f=>({...f,r:((f.r||0)+(d===180?90:180))%360})]}},kinds:['flag','L','arrow','rtri','boot']},
+ 'Pencerminan':{gen(){return{ap:f=>({...f,m:!f.m}),pola:'Gambar dicerminkan kiri-kanan (seperti di depan cermin).',alt:[f=>({...f,r:((f.r||0)+180)%360}),f=>({...f,r:((f.r||0)+90)%360}),f=>({...f,m:!f.m,r:((f.r||0)+180)%360}),f=>({...f,r:((f.r||0)+270)%360})]}},kinds:['flag','L','arrow','rtri','boot']},
+ 'Ukuran & proporsi':{gen(){const up=Math.random()<.5;return{ap:f=>({...f,s:up?1.3:0.6}),pola:`Gambar ${up?'diperbesar':'diperkecil'}, bentuk dan arahnya tetap.`,alt:[f=>({...f,s:up?0.6:1.3}),f=>({...f,s:up?1.3:0.6,m:!f.m}),f=>({...f,s:up?1.3:0.6,f:!f.f}),f=>({...f})]}},kinds:['flag','L','rtri','poly','boot']},
+ 'Bingkai & isi':{gen(){return{ap:f=>({...f,f:!f.f}),pola:'Isi bangun dibalik: yang kosong menjadi hitam (atau sebaliknya). Bentuk dan posisinya tetap.',alt:[f=>({...f,mk:'dot'}),f=>({...f,f:!f.f,m:!f.m}),f=>({...f,f:!f.f,s:0.6}),f=>({...f,f:!f.f,r:((f.r||0)+90)%360})]}},kinds:['flag','L','rtri','poly','boot']},
+ 'Tambah elemen':{gen(){const m=pick(['dot','bar']);return{ap:f=>({...f,mk:m}),pola:m==='dot'?'Ditambah satu titik di tengah, bangun lain tetap.':'Ditambah satu garis mendatar menembus tengah, bangun lain tetap.',alt:[f=>({...f,mk:m==='dot'?'bar':'dot'}),f=>({...f,mk:m,m:!f.m}),f=>({...f,mk:m,f:!f.f}),f=>({...f,mk:m,s:0.6})]}},kinds:['poly','rtri','flag','L']},
+ 'Jumlah & pola':{gen(){const d=pick([1,1,2,-1]);return{d,ap:f=>f.k==='poly'?{...f,p:f.p+d}:{...f,n:f.n+d},pola:`Jumlah ${'{K}'} ${d>0?'bertambah '+d:'berkurang '+(-d)}.`,alt:[f=>f.k==='poly'?{...f,p:f.p+d+1}:{...f,n:f.n+d+1},f=>f.k==='poly'?{...f,p:f.p-d}:{...f,n:Math.max(1,f.n-d)},f=>f.k==='poly'?{...f,p:f.p+d,f:!f.f}:{...f,n:f.n+d,f:!f.f},f=>({...f})]}},kinds:['poly','dots']},
+ 'Hapus bagian':{gen(){const h=pick(['L','R','T','B']);const nm={L:'kiri',R:'kanan',T:'atas',B:'bawah'};return{ap:f=>({...f,h}),pola:`Hanya separuh ${nm[h]} yang disisakan.`,alt:['L','R','T','B'].filter(x=>x!==h).map(x=>f=>({...f,h:x})).concat([f=>({...f,s:0.6})])}},kinds:['poly','flag','rtri','boot']}
+};
+function randFig(k){const f={k,r:pick([0,90,180,270]),m:Math.random()<.3,s:1,f:Math.random()<.3,mk:'',n:1,p:3,h:''};if(k==='poly'){f.p=R(3,6);f.r=0;f.m=false}if(k==='dots'){f.n=R(2,5);f.r=0;f.m=false}return f}
+function genItem(tag){
+ for(let t=0;t<40;t++){const rule=RULES[tag],g=rule.gen();let ka=pick(rule.kinds),kc=pick(rule.kinds);if(tag==='Jumlah & pola'){kc=ka}
+  const A=randFig(ka),C=randFig(kc);if(tag==='Jumlah & pola'){if(ka==='poly'){A.p=R(3,5);C.p=R(3,5)}else{A.n=R(2,4);C.n=R(2,4)}if(g.d<0){A.p=Math.max(A.p,4);C.p=Math.max(C.p,4);A.n=Math.max(A.n,2);C.n=Math.max(C.n,2)}}
+  const B=g.ap(A),ans=g.ap(C);if(key(A)===key(B)||key(C)===key(ans))continue;
+  if(figSVG(A)===figSVG(B)||figSVG(C)===figSVG(ans))continue;
+  const seen=new Set([figSVG(ans)]),wrong=[];for(const fn of shuf(g.alt)){const w=fn(C);if(w.p&&(w.p<3||w.p>8))continue;if(w.n&&(w.n<1||w.n>7))continue;const sv=figSVG(w);if(!seen.has(sv)){seen.add(sv);wrong.push(w)}}
+  for(let g2=0;wrong.length<4&&g2<60;g2++){const w={...C,r:C.k==='poly'||C.k==='dots'?0:((C.r||0)+pick([90,180,270]))%360,m:C.k!=='poly'&&C.k!=='dots'&&Math.random()<.5,s:pick([1,0.6,1.3]),f:Math.random()<.5?!C.f:C.f,n:C.k==='dots'?Math.max(1,C.n+pick([-1,1,2])):C.n,p:C.k==='poly'?Math.max(3,C.p+pick([-1,1,2])):C.p};const sv=figSVG(w);if(!seen.has(sv)){seen.add(sv);wrong.push(w)}}
+  if(wrong.length<4)continue;
+  const opts=shuf([ans,...wrong.slice(0,4)]),k=opts.findIndex(o=>key(o)===key(ans))+1;
+  const word=tag==='Jumlah & pola'?(ka==='poly'?'sisi/sudut':'titik'):'';
+  return{gen:{A,B,C,opts},key:k,tag,pola:g.pola.replace('{K}',word),jawab:`Terapkan aturan yang sama pada C, maka jawabannya pilihan ${k}.`,trik:TRIK[tag]}}
+}
+const TRIK={'Rotasi':'Pilih satu ciri yang asimetris (ujung bendera, kepala panah), lalu lacak ke mana ciri itu berpindah dari A ke B. Rotasi tidak pernah menukar kiri-kanan seperti cermin.','Pencerminan':'Cermin kiri-kanan: bagian atas tetap di atas. Kalau bagian atas pindah ke bawah, itu rotasi 180°, bukan cermin.','Ukuran & proporsi':'Bandingkan tinggi dan lebar, bukan bentuknya. Pilihan yang bentuknya berubah langsung gugur.','Bingkai & isi':'Perhatikan arsiran (hitam/putih) dan bingkai terlebih dahulu, baru bentuk.','Tambah elemen':'Elemen lama harus tetap utuh di posisinya. Cari pilihan yang hanya menambah satu hal.','Jumlah & pola':'Hitung! Banyak soal gambar sebenarnya soal hitungan: jumlah sisi, titik, atau garis.','Hapus bagian':'Tutup separuh gambar dengan jari. Bagian yang tersisa di B menunjukkan sisi mana yang dibuang.'};
+
+/* ---------- penilaian ---------- */
+function score(p,ans,items){items=items||p.items;const n=items.length;
+ if(p.type==='figural'||p.type==='mcq'){let c=0,e=0;const tg={};items.forEach((it,i)=>{const t=it.tag||it.s||'Umum';tg[t]=tg[t]||{c:0,t:0};tg[t].t++;const a=ans[i];if(a==null){e++;return}const ok=p.type==='figural'?a===it.key:a===it.k;if(ok){c++;tg[t].c++}});return{c,e,w:n-c-e,n,p:pct(c,n),tags:tg}}
+ if(p.type==='tkp'){let s=0,e=0;items.forEach((it,i)=>{const a=ans[i];if(a==null)e++;else s+=it.w[a]});return{s,max:n*5,e,n,p:pct(s,n*5)}}
+ if(p.type==='papi'){const ch={},of={};let neg=0,e=0;'NGALPITVXSBORDCZEKFW'.split('').forEach(k=>{ch[k]=0;of[k]=0});items.forEach((it,i)=>{if(it.fa!=='-')of[it.fa]++;if(it.fb!=='-')of[it.fb]++;const a=ans[i];if(a==null){e++;return}const f=a===0?it.fa:it.fb;if(f==='-')neg++;else ch[f]++});const sc={};for(const k in ch)sc[k]=of[k]?Math.round(ch[k]/of[k]*9):0;return{sc,neg,e,n}}
+ if(p.type==='cbi'){const sc={};let L=0,Lt=0,e=0;const bad=[];for(const k in CBIS)sc[k]={ok:0,t:0};items.forEach((it,i)=>{const a=ans[i];if(a==null){e++;return}const v=a===0?'B':'S';if(it.s==='L'){Lt++;if(v==='B')L++;return}if(it.fav==='-'||!sc[it.s])return;sc[it.s].t++;if(v===it.fav)sc[it.s].ok++;else bad.push(i)});const inc=(p.pairs||[]).filter(([x,y,m])=>{const a=ans[x-1],b=ans[y-1];if(a==null||b==null)return false;return m==='sama'?a!==b:a===b});return{sc,L,Lt,bad,inc,e,n}}
+ return{}}
+function lvl(v){return v>=7?'Tinggi':v>=4?'Sedang':'Rendah'}
+
+/* ---------- penafsiran ala psikolog perekrut ---------- */
+function interpret(res){const p=packById(res.pack)||res.packCopy,r=res.sum,pos=POS[res.pos||'umum'],out={kuat:[],celah:[],flag:[],saran:[],latih:[]};
+ if(!p)return out;
+ if(p.type==='figural'||p.type==='mcq'){const tags=Object.entries(r.tags).map(([t,v])=>[t,pct(v.c,v.t),v]).sort((a,b)=>a[1]-b[1]);
+  const per=res.dur/Math.max(1,r.n-r.e);
+  if(r.p>=80)out.kuat.push(`Penalaran ${p.type==='figural'?'visual':'verbal-numerik'} di atas rata-rata latihan (${r.p}%). Perekrut membaca ini sebagai kemampuan belajar cepat.`);
+  else if(r.p>=60)out.celah.push(`Skor ${r.p}% masih di zona cukup. Untuk posisi kompetitif, perekrut biasanya mencari ≥ 75–80%.`);
+  else out.flag.push(`Skor ${r.p}% berisiko tidak lolos ambang. Pada seleksi massal, tes kemampuan biasanya menjadi saringan pertama.`);
+  if(r.e>0)out.celah.push(`${r.e} soal tidak dijawab. Di tes asli jawaban kosong pasti bernilai nol; lebih baik menebak setelah mengeliminasi pilihan.`);
+  if(res.mode==='ujian'&&per>0&&p.time&&per>p.time/r.n*1.1)out.celah.push(`Tempo ${per.toFixed(0)} detik per soal lebih lambat dari jatah waktunya (${(p.time/r.n).toFixed(0)} detik). Latih kecepatan, bukan hanya ketepatan.`);
+  tags.filter(t=>t[1]<70&&t[2].t>=1).slice(0,3).forEach(t=>{out.celah.push(`Kategori ${t[0]}: ${t[2].c}/${t[2].t} benar (${t[1]}%).`);if(RULES[t[0]])out.latih.push(t[0])});
+  tags.filter(t=>t[1]>=85&&t[2].t>=2).forEach(t=>out.kuat.push(`Kategori ${t[0]} dikuasai (${t[1]}%).`));
+  out.saran.push(p.type==='figural'?'Pakai urutan baca tetap: (1) bentuk apa yang berubah, (2) jumlah, (3) arah/posisi, (4) isi/arsiran. Satu aturan yang cocok cukup untuk mengeliminasi 3–4 pilihan.':'Untuk deret angka, tulis selisih antarsuku dulu. Jika selisihnya belum berpola, coba rasio (×/÷) atau pola lompat (suku ganjil-genap).');
+  if(out.latih.length)out.saran.push('Kerjakan latihan susulan untuk kategori terlemah di bawah, lalu ulangi paket ini 2–3 hari lagi tanpa melihat pembahasan.');}
+ if(p.type==='tkp'){if(r.p>=80)out.kuat.push(`Sikap kerja Anda sudah sesuai harapan (${r.s}/${r.max}).`);else out.celah.push(`Skor TKP ${r.s}/${r.max}. Pilihan Anda masih sering bukan yang paling ideal.`);out.saran.push('Di TKP, pilihan terbaik biasanya proaktif, sesuai aturan, berorientasi pada layanan dan tim, serta tidak menunda atau melempar tanggung jawab.')}
+ if(p.type==='papi'){const sc=r.sc;
+  pos.hi.forEach(k=>{if(sc[k]>=6)out.kuat.push(`${FX[k][0]} (${k}=${sc[k]}): ${FX[k][1].toLowerCase()}, yang dicari untuk posisi ${pos.n}.`);else if(sc[k]<=3)out.celah.push(`${FX[k][0]} (${k}=${sc[k]}) rendah, padahal penting untuk ${pos.n}. Kesannya: ${FX[k][2].toLowerCase()}.`)});
+  pos.lo.forEach(k=>{if(sc[k]>=7)out.celah.push(`${FX[k][0]} (${k}=${sc[k]}) tinggi. Untuk ${pos.n}, ini bisa dibaca kurang cocok.`)});
+  if(sc.E<=3)out.flag.push(`Pengendalian emosi (E=${sc.E}) rendah. Di hampir semua posisi, ini salah satu hal pertama yang ditanyakan saat wawancara.`);
+  if(sc.K>=8)out.flag.push(`Ketegasan/agresivitas (K=${sc.K}) sangat tinggi, bisa dibaca mudah berkonflik.`);
+  if(sc.N<=3&&sc.G<=3)out.flag.push('Kebutuhan menuntaskan tugas (N) dan kerja keras (G) sama-sama rendah, sehingga terkesan daya tahan kerjanya lemah.');
+  if(sc.W>=8&&sc.I<=3)out.celah.push('Sangat bergantung pada arahan (W tinggi, I rendah). Kesannya kurang inisiatif.');
+  if(r.neg>=5)out.flag.push(`${r.neg} kali Anda memilih pernyataan negatif tentang diri sendiri (mis. "mudah marah", "lamban memutuskan", "cepat lelah"). Pada pasangan seperti itu, pilih yang paling tidak merugikan untuk posisi yang dilamar.`);
+  else if(r.neg>0)out.celah.push(`${r.neg} kali memilih pernyataan negatif. Masih wajar, tetapi sebaiknya diminimalkan.`);
+  out.saran.push(`Tentukan dulu citra kerja yang ingin Anda tampilkan untuk ${pos.n}, lalu pilih secara konsisten: pernyataan yang mirip harus mendapat pilihan yang searah.`);
+  out.saran.push('Jangan memaksakan semua faktor tinggi. Profil PAPI yang "terlalu sempurna" justru dibaca tidak alami. Fokus pada 5–7 faktor kunci posisi.');}
+ if(p.type==='cbi'){const items=p.items;
+  for(const k in r.sc){const v=r.sc[k];if(!v.t)continue;const q=pct(v.ok,v.t);if(q===100)out.kuat.push(`${CBIS[k]}: semua jawaban sesuai harapan.`);else if(KRITIS.includes(k)&&q<100)out.flag.push(`${CBIS[k]}: ${v.t-v.ok} jawaban tidak sesuai. Area ini termasuk "gugur langsung" di banyak perusahaan.`);else if(q<85)out.celah.push(`${CBIS[k]}: ${q}% sesuai harapan.`)}
+  if(r.Lt&&r.L>=7)out.flag.push(`Anda menjawab "Benar" pada ${r.L} dari ${r.Lt} pernyataan "tidak pernah …". Profil yang terlalu sempurna sering dibaca sebagai faking good (menjawab untuk terlihat baik).`);
+  else if(r.Lt&&r.L>=5)out.celah.push(`${r.L}/${r.Lt} pernyataan "tidak pernah …" dijawab Benar. Masih aman, tetapi mendekati batas kesan berlebihan.`);
+  if(r.inc.length)out.flag.push(`${r.inc.length} pasang jawaban tidak konsisten (mis. no. ${r.inc.slice(0,3).map(x=>x[0]+' & '+x[1]).join(', ')}). Ketidakkonsistenan adalah sinyal paling mudah dikenali perekrut.`);
+  out.saran.push('Baca kata kunci "tidak", "pernah", "selalu", dan "kebanyakan orang" sebelum menjawab. Pernyataan "kebanyakan orang …" mengukur pembenaran (rasionalisasi), jadi jawaban amannya Salah.');
+  out.saran.push('Untuk pernyataan absolut ("saya tidak pernah marah"), jawablah jujur dan wajar. Semua manusia pernah marah.');}
+ return out}
+
+/* ---------- navigasi ---------- */
+function setNav(r){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r))}
+function route(){if(S&&!S.done){return}const h=(location.hash||'#beranda').slice(1);clearInterval(TICK);app.onclick=null;
+ ({beranda:home,gambar:genView,panduan:guide,riwayat:hist,bank:bankView,hasil:()=>{const r=HIST.slice().sort((a,b)=>b.at-a.at)[0];r?report(r):home()}}[h]||home)();setNav(h);window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{if(S&&!S.done){if(!confirmLeave())return}route()});
+function confirmLeave(){S.done=true;clearInterval(TICK);return true}
+
+/* ---------- beranda ---------- */
+let SEL=LS.get('psi_sel',{pack:'bca-tiu5',mode:'latihan',pos:'umum'});
+function latestBy(type){return HIST.filter(h=>(packById(h.pack)||h.packCopy)?.type===type).sort((a,b)=>b.at-a.at)[0]}
+function profileCard(){const f=latestBy('figural'),pa=latestBy('papi'),cb=latestBy('cbi'),m=latestBy('mcq');
+ const rows=[];
+ if(f)rows.push(['TIU gambar',f.sum.p,f.sum.p+'%']);
+ if(m)rows.push(['TIU verbal-numerik',m.sum.p,m.sum.p+'%']);
+ if(pa){const pos=POS[pa.pos||'umum'];const fit=pct(pos.hi.filter(k=>pa.sum.sc[k]>=5).length+pos.lo.filter(k=>pa.sum.sc[k]<=5).length,pos.hi.length+pos.lo.length);rows.push(['Kecocokan PAPI',fit,fit+'%'])}
+ if(cb){const t=Object.values(cb.sum.sc).reduce((a,v)=>a+v.t,0),o=Object.values(cb.sum.sc).reduce((a,v)=>a+v.ok,0);rows.push(['Integritas CBI',pct(o,t),pct(o,t)+'%'])}
+ const memo=[];[f,m,pa,cb].filter(Boolean).forEach(r=>{const i=interpret(r);memo.push(...i.flag.slice(0,1).map(x=>'⚑ '+x),...i.celah.slice(0,1))});
+ return `<section class="prof"><p class="small mut" style="margin:0 0 6px">Map hasil kandidat</p><h2>${rows.length?'Profil Anda di mata perekrut':'Belum ada hasil tes'}</h2>
+ ${rows.length?rows.map(([l,v,t])=>`<div class="pr"><span>${l}</span><div class="trk"><i style="width:${v}%;background:${v>=75?'#4ccb8a':v>=55?'#f2b636':'#ff6e64'}"></i></div><b class="num">${t}</b></div>`).join(''):'<p class="mut">Kerjakan paket di samping. Setelah selesai, profil Anda tampil di sini: skor kemampuan, kecocokan kepribadian dengan posisi, dan tanda bahaya integritas.</p>'}
+ ${memo.length?`<div class="memo"><b>Catatan psikolog</b><ul style="margin:6px 0 0;padding-left:18px">${memo.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${rows.length?`<p style="margin-top:14px"><a href="#riwayat" style="color:#ffd2c4;font-weight:600">Lihat semua laporan →</a></p>`:''}</section>`}
+function home(){setNav('beranda');
+ const P=packs();if(!packById(SEL.pack))SEL.pack=P[0]?.id;
+ const ic={figural:'Gbr',papi:'A/B',cbi:'B/S',mcq:'Σ',tkp:'1–5'};
+ app.innerHTML=`<h1>Latihan psikotes</h1><p class="mut" style="max-width:64ch;margin-top:-4px">Pilih paket, lalu kerjakan seperti tes sungguhan atau dengan pembahasan langsung. Setelah selesai Anda mendapat laporan ala psikolog perekrut: kekuatan, kelemahan, tanda bahaya, saran, dan latihan susulan.</p>
+ <div class="hero"><section class="card"><h2>Mulai tes</h2><div class="packs" id="pks">${P.map(p=>`<button class="pk${p.id===SEL.pack?' on':''}" data-id="${esc(p.id)}"><span class="ic">${ic[p.type]||'?'}</span><span><b>${esc(p.title)}</b><span>${esc(p.sub||'')} · ${Math.round((p.time||600)/60)} menit</span></span><span class="small mut">${HIST.filter(h=>h.pack===p.id).length?HIST.filter(h=>h.pack===p.id).length+'× dikerjakan':''}</span></button>`).join('')}</div>
+ <label class="f">Mode<div class="seg"><label><input type="radio" name="md" value="ujian" ${SEL.mode==='ujian'?'checked':''}>Ujian (timer, hasil di akhir)</label><label><input type="radio" name="md" value="latihan" ${SEL.mode!=='ujian'?'checked':''}>Latihan (pembahasan langsung)</label></div></label>
+ <label class="f">Posisi yang dilamar <span class="small mut" style="font-weight:400">menentukan cara hasil PAPI dibaca</span><select id="pos">${Object.entries(POS).map(([k,v])=>`<option value="${k}" ${SEL.pos===k?'selected':''}>${v.n}</option>`).join('')}</select></label>
+ <button class="btn p" id="go" style="width:100%">Mulai</button>
+ <p class="note" id="pnote"></p></section>${profileCard()}</div>`;
+ const note=()=>{const p=packById(SEL.pack);$('#pnote').textContent=p?.type==='papi'||p?.type==='cbi'?'Tes kepribadian tidak punya jawaban benar-salah. Mode latihan memberi umpan balik cara perekrut membaca setiap pilihan.':p?.type==='figural'?'Soal gambar asli dari paket Anda, dengan kunci resmi ditambah pembahasan dan trik pengerjaan.':''};note();
+ $('#pks').onclick=e=>{const b=e.target.closest('.pk');if(!b)return;SEL.pack=b.dataset.id;LS.set('psi_sel',SEL);document.querySelectorAll('.pk').forEach(x=>x.classList.toggle('on',x===b));note()};
+ app.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{SEL.mode=r.value;LS.set('psi_sel',SEL)});
+ $('#pos').onchange=e=>{SEL.pos=e.target.value;LS.set('psi_sel',SEL)};
+ $('#go').onclick=()=>start(packById(SEL.pack),SEL.mode)}
+
+/* ---------- sesi tes ---------- */
+function start(p,mode,items){if(!p)return;items=items||p.items;S={p,items,mode,i:0,ans:{},ragu:{},t0:Date.now(),qt:Date.now(),tm:{},left:p.time||600,done:false,shown:{}};renderS();window.scrollTo(0,0);clearInterval(TICK);TICK=setInterval(tick,1000)}
+function tick(){if(!S||S.done)return clearInterval(TICK);const el=$('#tmr');const used=(Date.now()-S.t0)/1000;if(S.mode==='ujian'){const l=S.left-used;if(el){el.textContent=fmt(l);el.classList.toggle('warn',l<60)}if(l<=0){toast('Waktu habis');finish()}}else if(el)el.textContent=fmt(used)}
+function letter(i,p){return p.type==='figural'?String(i+1):'ABCDE'[i]}
+function qHTML(){const p=S.p,it=S.items[S.i],a=S.ans[S.i],show=S.mode==='latihan'&&a!=null;let h='';
+ const head=`<div class="qhead"><span class="tag">Soal ${S.i+1} dari ${S.items.length}</span>${(it.tag||it.s)&&p.type!=='cbi'?`<span class="tag" style="color:var(--mid)">${esc(it.tag||it.s)}</span>`:''}</div>`;
+ if(p.type==='figural'){const tile=(k)=>it.gen?`<div class="tile">${figSVG(k<3?[it.gen.A,it.gen.B,it.gen.C][k]:it.gen.opts[k-3])}</div>`:`<div class="tile" style="background-image:url('${esc(it.img)}');background-position:${(k/7*100).toFixed(3)}% 0"></div>`;
+  h=head+`<p class="qtext" style="font-size:17px">Seperti A diubah menjadi B, C diubah menjadi salah satu dari lima gambar berikut.</p>
+  <div class="ana"><div><div class="lab">A</div>${tile(0)}</div><div><div class="lab">B</div>${tile(1)}</div><div><div class="lab">C</div>${tile(2)}</div><div><div class="lab">?</div><div class="tile q">?</div></div></div>
+  <div class="fopts">${[0,1,2,3,4].map(i=>{let c='';if(show){if(i+1===it.key)c=' ok';else if(i+1===a)c=' bad'}else if(a===i+1)c=' sel';return`<button class="fo${c}" data-v="${i+1}" aria-label="Pilihan ${i+1}">${tile(3+i)}<span>${i+1}</span></button>`}).join('')}</div>`;
+  if(show){const ok=a===it.key;h+=`<div class="fb"><p><b class="${ok?'ok':'bad'}">${ok?'Benar.':'Belum tepat. Jawabannya '+it.key+'.'}</b></p><p><b>Pola:</b> ${esc(it.pola)}</p><p><b>Penerapan:</b> ${esc(it.jawab)}</p><p><b>Trik:</b> ${esc(it.trik)}</p></div>`}}
+ else if(p.type==='papi'){h=head+`<p class="qtext" style="font-size:16px" >Pilih satu pernyataan yang paling menggambarkan diri Anda.</p><div class="pair">${[it.a,it.b].map((t,i)=>`<button class="big${a===i?' sel':''}" data-v="${i}"><span class="l">${'ab'[i]}</span>${esc(t)}</button>`).join('')}</div>`;
+  if(show){const f=a===0?it.fa:it.fb,o=a===0?it.fb:it.fa;h+=`<div class="fb">${f==='-'?`<p><b class="bad">Pernyataan negatif.</b> Pilihan ini tidak menambah faktor positif apa pun, dan perekrut mencatatnya sebagai gambaran diri yang kurang menguntungkan.</p>`:`<p><b>Pilihan Anda mengukur:</b> ${FX[f][0]} (${f}). ${POS[SEL.pos].hi.includes(f)?'Faktor ini termasuk kunci untuk posisi '+POS[SEL.pos].n+'.':''}</p>`}${o!=='-'?`<p class="mut">Pilihan lain mengukur ${FX[o][0]} (${o}).</p>`:''}</div>`}}
+ else if(p.type==='cbi'){h=head+`<p class="qtext">${esc(it.t)}</p><div class="pair">${['Benar (sesuai diri saya)','Salah (tidak sesuai)'].map((t,i)=>`<button class="big${a===i?' sel':''}" data-v="${i}" style="min-height:70px"><span class="l">${'BS'[i]}</span>${t}</button>`).join('')}</div>`;
+  if(show){const v=a===0?'B':'S';h+=`<div class="fb">${it.s==='L'?`<p><b>Pernyataan "terlalu sempurna".</b> Butir ini mengukur kejujuran menggambarkan diri. Banyak jawaban "Benar" pada butir seperti ini membuat profil terlihat dibuat-buat.</p>`:it.fav==='-'?'<p>Butir pengisi. Tidak dinilai.</p>':`<p><b class="${v===it.fav?'ok':'bad'}">${v===it.fav?'Sesuai harapan perekrut.':'Berisiko.'}</b> Area: ${CBIS[it.s]}. Jawaban yang diharapkan: <b>${it.fav==='B'?'Benar':'Salah'}</b>.</p>`}</div>`}}
+ else{h=head+`<p class="qtext">${esc(it.t)}</p>`+it.o.map((t,i)=>{let c='';if(show&&p.type==='mcq'){if(i===it.k)c=' ok';else if(i===a)c=' bad'}else if(a===i)c=' sel';return`<button class="opt${c}" data-v="${i}"><span class="l">${'ABCDE'[i]}</span><span>${esc(t)}${show&&p.type==='tkp'?` <span class="small mut">· skor ${it.w[i]}</span>`:''}</span></button>`}).join('');
+  if(show)h+=`<div class="fb">${p.type==='mcq'?`<p><b class="${a===it.k?'ok':'bad'}">${a===it.k?'Benar.':'Jawaban: '+'ABCDE'[it.k]+'.'}</b></p>`:`<p><b>Skor pilihan Anda: ${it.w[a]} dari 5.</b></p>`}<p>${esc(it.e)}</p></div>`}
+ h+=`<div class="nav2"><button class="btn" id="prev" ${S.i?'':'disabled'}>← Sebelumnya</button><button class="btn${S.ragu[S.i]?' on':''}" id="rg">Ragu-ragu</button><span class="sp"></span>${S.i<S.items.length-1?'<button class="btn d" id="next">Berikutnya →</button>':'<button class="btn p" id="fin">Selesai</button>'}</div>`;return h}
+function ljkHTML(){return S.items.map((it,i)=>{let c='';const a=S.ans[i];if(a!=null){c=' a';if(S.mode==='latihan'&&(S.p.type==='figural'||S.p.type==='mcq'))c=(S.p.type==='figural'?a===it.key:a===it.k)?' ok':' bad'}if(S.ragu[i])c+=' r';if(i===S.i)c+=' c';return`<button class="bub${c}" data-j="${i}">${i+1}</button>`}).join('')}
+function renderS(){const n=S.items.length,done=Object.keys(S.ans).length;
+  app.innerHTML=`<div class="exbar" style="margin:calc(-1*clamp(18px,3vw,40px)) calc(-1*max(4vw,16px)) 20px"><b style="white-space:nowrap">${esc(S.p.title)}</b><span class="tag">${S.mode==='ujian'?'Ujian':'Latihan'}</span><div class="prog"><i style="width:${pct(done,n)}%"></i></div><span class="small mut num">${done}/${n}</span><span class="timer" id="tmr">${S.mode==='ujian'?fmt(S.left-(Date.now()-S.t0)/1000):fmt((Date.now()-S.t0)/1000)}</span><button class="btn" id="quit">Keluar</button></div>
+ <div class="ex"><section id="qbox">${qHTML()}</section><aside class="card"><h3>Lembar jawaban</h3><div class="ljk" id="ljk">${ljkHTML()}</div><p class="note">Hitam = terjawab · lingkar kuning = ragu${S.mode==='latihan'&&(S.p.type==='figural'||S.p.type==='mcq')?' · hijau/merah = benar/salah':''}</p><p class="note">Pintasan: tombol 1–5 / A–B untuk memilih, ← → untuk pindah.</p><button class="btn p" id="fin2" style="width:100%;margin-top:8px">Kumpulkan</button></aside></div>`;
+ bindS()}
+function bindS(){
+ $('#qbox').onclick=e=>{const b=e.target.closest('[data-v]');if(b)return choose(+b.dataset.v);const id=e.target.closest('button')?.id;if(id==='prev')go(S.i-1);if(id==='next')go(S.i+1);if(id==='rg'){S.ragu[S.i]=!S.ragu[S.i];refresh()}if(id==='fin')ask()};
+ $('#ljk').onclick=e=>{const b=e.target.closest('[data-j]');if(b)go(+b.dataset.j)};
+ $('#fin2').onclick=ask;$('#quit').onclick=()=>modal('Keluar dari tes?','Jawaban sesi ini tidak disimpan.',[['Batal'],['Keluar',()=>{S.done=true;clearInterval(TICK);S=null;route()},'p']])}
+function refresh(){$('#qbox').innerHTML=qHTML();$('#ljk').innerHTML=ljkHTML();const n=S.items.length,d=Object.keys(S.ans).length;app.querySelector('.prog i').style.width=pct(d,n)+'%';app.querySelector('.exbar .num').textContent=d+'/'+n}
+function go(i){if(i<0||i>=S.items.length)return;S.tm[S.i]=(S.tm[S.i]||0)+(Date.now()-S.qt)/1000;S.qt=Date.now();S.i=i;refresh();$('#qbox').scrollIntoView({block:'nearest'})}
+function choose(v){if(S.mode==='latihan'&&S.ans[S.i]!=null&&(S.p.type==='figural'||S.p.type==='mcq'))return;S.ans[S.i]=v;refresh();
+ const fast=S.p.type==='papi'||S.p.type==='cbi';if((S.mode==='ujian'||fast)&&S.i<S.items.length-1)setTimeout(()=>{if(S&&!S.done)go(S.i+1)},fast&&S.mode==='latihan'?900:220)}
+function ask(){const n=S.items.length,e=n-Object.keys(S.ans).length,r=Object.values(S.ragu).filter(Boolean).length;modal('Kumpulkan jawaban?',`${e?e+' soal belum dijawab. ':''}${r?r+' soal ditandai ragu. ':''}${!e&&!r?'Semua soal sudah terjawab.':''}`,[['Periksa lagi'],['Kumpulkan',finish,'p']])}
+function modal(t,b,btns){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h2>${esc(t)}</h2><p class="mut">${esc(b)}</p><div class="nav2">${btns.map((x,i)=>`<button class="btn ${x[2]||''}" data-i="${i}">${esc(x[0])}</button>`).join('')}</div></div>`;document.body.append(m);m.onclick=e=>{const i=e.target.dataset?.i;if(e.target===m||i!=null){m.remove();if(i!=null&&btns[i][1])btns[i][1]()}};m.querySelector('[data-i="'+(btns.length-1)+'"]').focus()}
+async function finish(){if(!S||S.done)return;S.tm[S.i]=(S.tm[S.i]||0)+(Date.now()-S.qt)/1000;S.done=true;clearInterval(TICK);
+ const dur=Math.round((Date.now()-S.t0)/1000),gen=S.items!==S.p.items;
+ const res={id:uid(),at:Date.now(),pack:S.p.id,title:S.p.title,mode:S.mode,pos:SEL.pos,dur,ans:S.ans,ragu:S.ragu,sum:score(S.p,S.ans,S.items)};
+ if(gen){res.items=S.items;res.packCopy={id:S.p.id,title:S.p.title,type:S.p.type,time:S.p.time}}
+ HIST.push(res);S=null;await store.put('hasil',res);location.hash='hasil';report(res)}
+document.addEventListener('keydown',e=>{if(!S||S.done||e.target.matches('input,textarea,select'))return;const t=S.p.type,k=e.key.toLowerCase();
+ if(k==='arrowright')go(S.i+1);else if(k==='arrowleft')go(S.i-1);
+ else if(t==='figural'&&/^[1-5]$/.test(k))choose(+k);else if((t==='mcq'||t==='tkp')&&/^[a-e1-5]$/.test(k))choose(/\d/.test(k)?+k-1:k.charCodeAt(0)-97);
+ else if(t==='papi'&&/^[ab12]$/.test(k))choose(/\d/.test(k)?+k-1:k==='a'?0:1);else if(t==='cbi'&&/^[bs12]$/.test(k))choose(k==='b'||k==='1'?0:1)});
+
+/* ---------- laporan ---------- */
+function bar(l,v,max,color,mark){return`<div class="br"><span>${l}</span><div class="track"><i style="width:${pct(v,max)}%;background:${color}"></i>${mark!=null?`<em style="left:${pct(mark,max)}%"></em>`:''}</div><b class="num">${v}${max===100?'%':''}</b></div>`}
+function report(res){setNav('riwayat');const p=packById(res.pack)||res.packCopy;if(!p){app.innerHTML='<p>Paket untuk hasil ini sudah tidak ada.</p>';return}
+ const items=res.items||p.items,r=res.sum,I=interpret(res),pos=POS[res.pos||'umum'];
+ let head='',body='';
+ if(p.type==='figural'||p.type==='mcq'){const tier=r.p>=80?['Tinggi','#4ccb8a']:r.p>=60?['Cukup','#f2b636']:['Perlu latihan','#ff6e64'];
+  head=`<div class="score">${r.c}<small>/${r.n}</small></div><div><h2 style="color:#fff">${esc(p.title)}</h2><span class="pill" style="background:${tier[1]};color:#14324a">${tier[0]} · ${r.p}%</span><div class="kv"><div><b>${r.c}</b><span>benar</span></div><div><b>${r.w}</b><span>salah</span></div><div><b>${r.e}</b><span>kosong</span></div><div><b>${fmt(res.dur)}</b><span>waktu${p.time?' / '+fmt(p.time):''}</span></div></div></div>`;
+  const tg=Object.entries(r.tags).sort((a,b)=>pct(a[1].c,a[1].t)-pct(b[1].c,b[1].t));
+  body+=`<section class="card"><h2>Ketepatan per kategori</h2><div class="bars">${tg.map(([t,v])=>bar(`${t} <span class="mut small">(${v.c}/${v.t})</span>`,pct(v.c,v.t),100,pct(v.c,v.t)>=80?'var(--ok)':pct(v.c,v.t)>=60?'var(--ragu)':'var(--bad)',75)).join('')}</div><p class="note">Garis tipis = 75%, ambang yang biasanya dikejar untuk posisi kompetitif (patokan latihan, bukan norma resmi).</p></section>`}
+ else if(p.type==='tkp'){head=`<div class="score">${r.s}<small>/${r.max}</small></div><div><h2 style="color:#fff">${esc(p.title)}</h2><span class="pill" style="background:${r.p>=80?'#4ccb8a':'#f2b636'};color:#14324a">${r.p}%</span><div class="kv"><div><b>${fmt(res.dur)}</b><span>waktu</span></div></div></div>`}
+ else if(p.type==='papi'){const fit=pct(pos.hi.filter(k=>r.sc[k]>=5).length+pos.lo.filter(k=>r.sc[k]<=5).length,pos.hi.length+pos.lo.length);
+  head=`<div class="score">${fit}<small>%</small></div><div><h2 style="color:#fff">PAPI Kostick · kecocokan dengan ${esc(pos.n)}</h2><div class="kv"><div><b>${pos.hi.filter(k=>r.sc[k]>=5).length}/${pos.hi.length}</b><span>faktor kunci terpenuhi</span></div><div><b>${r.neg}</b><span>pernyataan negatif dipilih</span></div><div><b>${fmt(res.dur)}</b><span>waktu</span></div></div></div>`;
+  body+=`<section class="card"><h2>Profil 20 faktor</h2><p class="note" style="margin-top:-4px">Skala 0–9. Faktor kunci untuk ${esc(pos.n)} ditandai ●. Pemetaan dibuat dari isi pernyataan untuk latihan, bukan kunci resmi PAPI.</p><div class="bars">${FGRP.map(([g,ks])=>`<div class="grp">${g}</div>`+ks.split('').map(k=>bar(`${pos.hi.includes(k)?'● ':''}${k} · ${FX[k][0]}`,r.sc[k],9,r.sc[k]>=7?'var(--mid)':r.sc[k]>=4?'color-mix(in srgb,var(--mid) 55%,transparent)':'var(--ragu)')).join('')).join('')}</div></section>`}
+ else if(p.type==='cbi'){const t=Object.values(r.sc).reduce((a,v)=>a+v.t,0),o=Object.values(r.sc).reduce((a,v)=>a+v.ok,0);
+  head=`<div class="score">${pct(o,t)}<small>%</small></div><div><h2 style="color:#fff">CBI · jawaban sesuai harapan perekrut</h2><div class="kv"><div><b>${r.bad.length}</b><span>jawaban berisiko</span></div><div><b>${r.L}/${r.Lt}</b><span>"tidak pernah" dijawab Benar</span></div><div><b>${r.inc.length}</b><span>pasangan tidak konsisten</span></div></div></div>`;
+  body+=`<section class="card"><h2>Per area integritas</h2><div class="bars">${Object.entries(r.sc).map(([k,v])=>bar(`${CBIS[k]}${KRITIS.includes(k)?' <span class="small" style="color:var(--bad)">kritis</span>':''}`,pct(v.ok,v.t),100,pct(v.ok,v.t)===100?'var(--ok)':KRITIS.includes(k)?'var(--bad)':'var(--ragu)')).join('')}</div><p class="note">Area "kritis" (narkoba, kejujuran, aset, pelecehan) biasanya menggugurkan kandidat walau hanya ada satu jawaban berisiko.</p></section>`}
+ const memo=`<section class="card"><h2>Catatan psikolog perekrut</h2>
+  ${I.flag.map(x=>`<div class="flag">⚑ ${esc(x)}</div>`).join('')}${I.celah.map(x=>`<div class="flag w">${esc(x)}</div>`).join('')}${I.kuat.map(x=>`<div class="flag g">${esc(x)}</div>`).join('')}
+  ${!I.flag.length&&!I.celah.length&&!I.kuat.length?'<p class="mut">Belum ada catatan.</p>':''}
+  <h3 style="margin-top:18px">Saran</h3><ul>${I.saran.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="nav2">${I.latih.length?`<button class="btn p" id="susul">Latihan susulan: ${esc(I.latih.join(', '))}</button>`:''}<button class="btn d" id="again">Ulangi paket ini</button></div></section>`;
+ const ai=`<section class="card" id="aisec"><h2>Analisis mendalam oleh Claude</h2><p class="mut" style="margin-top:-4px">Claude membaca hasil ini sebagai psikolog industri yang menilai kandidat, lalu menyusun penilaian, pertanyaan wawancara yang mungkin muncul, dan rencana latihan.</p><button class="btn d" id="aib">${res.ai?'Analisis ulang':'Minta analisis'}</button> <button class="btn" id="aig">Buat 10 soal latihan susulan</button><div class="aibox" id="aio" ${res.ai?'':'hidden'}>${esc(res.ai||'')}</div><p class="note" id="ain"></p></section>`;
+ app.innerHTML=`<p><a href="#riwayat" style="color:var(--mut)">← Riwayat</a></p><section class="rhead">${head}</section><div class="grid2">${memo}${body||ai}</div>${body?`<div class="grid2">${ai}<section class="card" id="rev"></section></div>`:'<section class="card" id="rev" style="margin-top:20px"></section>'}`;
+ review(res,p,items);
+ $('#again').onclick=()=>p.type==='figural'&&res.items?startGen(Object.keys(r.tags)):start(p,res.mode);
+ if($('#susul'))$('#susul').onclick=()=>startGen(I.latih);
+ aiBind(res,p,I)}
+function review(res,p,items){const el=$('#rev');if(!el)return;let f=(res.sum.w>0)?'bad':'all';
+ const draw=()=>{let list=items.map((it,i)=>[it,i]);
+  if(p.type==='figural'||p.type==='mcq'){const ok=(it,i)=>(p.type==='figural'?res.ans[i]===it.key:res.ans[i]===it.k);list=list.filter(([it,i])=>f==='all'||(f==='bad'&&res.ans[i]!=null&&!ok(it,i))||(f==='empty'&&res.ans[i]==null)||(f==='ragu'&&res.ragu?.[i]));
+   el.innerHTML=`<h2>Pembahasan</h2><div class="filters">${[['all','Semua'],['bad','Salah'],['empty','Kosong'],['ragu','Ragu']].map(([k,l])=>`<button data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`+(list.length?list.map(([it,i])=>{const a=res.ans[i],c=a==null?'empt':ok(it,i)?'okk':'badd';
+    if(p.type==='figural'){const t=k=>it.gen?`<div class="tile">${figSVG(k<3?[it.gen.A,it.gen.B,it.gen.C][k]:it.gen.opts[k-3])}</div>`:`<div class="tile" style="background-image:url('${esc(it.img)}');background-position:${(k/7*100).toFixed(3)}% 0"></div>`;
+     return`<div class="rv ${c}"><b>No. ${i+1}</b> <span class="tag">${esc(it.tag)}</span> <span class="small mut">Jawaban Anda: ${a??'–'} · Kunci: ${it.key}</span><div class="ana" style="margin:10px 0">${t(0)}${t(1)}${t(2)}${t(2+it.key)}</div><p style="margin:.3em 0"><b>Pola:</b> ${esc(it.pola)}</p><p style="margin:.3em 0"><b>Penerapan:</b> ${esc(it.jawab)}</p><p style="margin:.3em 0"><b>Trik:</b> ${esc(it.trik)}</p></div>`}
+    return`<div class="rv ${c}"><b>No. ${i+1}.</b> ${esc(it.t)}<p class="small" style="margin:.4em 0">Jawaban Anda: ${a!=null?'ABCDE'[a]+'. '+esc(it.o[a]):'–'} · Kunci: ${'ABCDE'[it.k]}. ${esc(it.o[it.k])}</p><p class="small mut" style="margin:0">${esc(it.e)}</p></div>`}).join(''):'<p class="mut">Tidak ada soal di filter ini.</p>')}
+  else if(p.type==='cbi'){const r=res.sum;el.innerHTML=`<h2>Jawaban yang perlu diperhatikan</h2>`+(r.bad.length?r.bad.map(i=>`<div class="rv badd"><b>No. ${i+1}.</b> ${esc(items[i].t)}<p class="small mut" style="margin:.3em 0 0">Anda: ${res.ans[i]===0?'Benar':'Salah'} · Harapan perekrut: ${items[i].fav==='B'?'Benar':'Salah'} · ${CBIS[items[i].s]}</p></div>`).join(''):'<p class="mut">Tidak ada jawaban berisiko.</p>')+(r.inc.length?`<h3>Pasangan tidak konsisten</h3>`+r.inc.map(([x,y,m])=>`<div class="rv empt"><b>${x} & ${y}</b> (${m==='sama'?'seharusnya searah':'seharusnya berlawanan'})<p class="small" style="margin:.3em 0">${x}. ${esc(items[x-1].t)} → ${res.ans[x-1]===0?'B':'S'}<br>${y}. ${esc(items[y-1].t)} → ${res.ans[y-1]===0?'B':'S'}</p></div>`).join(''):'')}
+  else if(p.type==='papi'){const neg=items.map((it,i)=>[it,i]).filter(([it,i])=>res.ans[i]!=null&&(res.ans[i]===0?it.fa:it.fb)==='-');el.innerHTML=`<h2>Pilihan negatif Anda</h2>`+(neg.length?neg.map(([it,i])=>`<div class="rv badd"><b>No. ${i+1}.</b> Anda memilih: "${esc(res.ans[i]===0?it.a:it.b)}"<p class="small mut" style="margin:.3em 0 0">Alternatif: "${esc(res.ans[i]===0?it.b:it.a)}"</p></div>`).join(''):'<p class="mut">Tidak ada. Bagus.</p>')}
+  else if(p.type==='tkp'){el.innerHTML='<h2>Pembahasan</h2>'+items.map((it,i)=>`<div class="rv ${res.ans[i]==null?'empt':it.w[res.ans[i]]===5?'okk':'badd'}"><b>No. ${i+1}.</b> ${esc(it.t)}<p class="small" style="margin:.4em 0">Anda: ${res.ans[i]!=null?'ABCDE'[res.ans[i]]+' (skor '+it.w[res.ans[i]]+')':'–'} · Terbaik: ${'ABCDE'[it.w.indexOf(5)]}. ${esc(it.o[it.w.indexOf(5)])}</p><p class="small mut" style="margin:0">${esc(it.e)}</p></div>`).join('')}
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()})};draw()}
+
+/* ---------- Claude: analisis & soal susulan ---------- */
+async function getSample(){try{return window.claude?.use?await claude.use('sample'):null}catch{return null}}
+function brief(res,p,I){const r=res.sum,o={tes:p.title,jenis:p.type,mode:res.mode,posisi:POS[res.pos||'umum'].n,durasi_detik:res.dur,batas_detik:p.time};
+ if(p.type==='papi')o.faktor_0_9=r.sc,o.pernyataan_negatif=r.neg;else if(p.type==='cbi')o.area=Object.fromEntries(Object.entries(r.sc).map(([k,v])=>[CBIS[k],`${v.ok}/${v.t}`])),o.tidak_pernah_dijawab_benar=`${r.L}/${r.Lt}`,o.inkonsisten=r.inc.length,o.contoh_jawaban_berisiko=r.bad.slice(0,8).map(i=>(p.items[i].t+' → '+(res.ans[i]===0?'Benar':'Salah')));else o.skor=r.p!=null?r.p+'%':'',o.kategori=r.tags,o.kosong=r.e,o.tkp=r.s!=null?`${r.s}/${r.max}`:undefined;
+ o.catatan_otomatis=I;const prev=HIST.filter(h=>h.pack===res.pack&&h.id!==res.id).sort((a,b)=>a.at-b.at).slice(-3).map(h=>h.sum.p??h.sum.s??'');if(prev.length)o.skor_sebelumnya=prev;return JSON.stringify(o)}
+function aiBind(res,p,I){const nb=$('#ain');
+ $('#aib').onclick=async()=>{const s=await getSample();if(!s){nb.textContent='Fitur ini hanya berjalan di halaman artifact yang sudah diterbitkan dan saat Anda masuk ke Claude.';return}
+  const out=$('#aio');out.hidden=false;out.textContent='Claude sedang membaca hasil Anda…';$('#aib').disabled=true;
+  try{const r=await s(`Anda psikolog industri & organisasi senior yang setiap hari membaca hasil psikotes kandidat untuk tim rekrutmen perusahaan pembiayaan/BUMN di Indonesia. Berikut ringkasan hasil latihan seorang kandidat (JSON):\n${brief(res,p,I)}\n\nTulis dalam Bahasa Indonesia, lugas dan jujur, tanpa markdown tebal/miring, maksimal 380 kata, dengan bagian berjudul huruf kapital:\nKESAN PEREKRUT (2–3 kalimat: bagaimana kandidat ini terbaca di meja perekrut)\nKEKUATAN (poin pendek)\nKELEMAHAN & RISIKO (poin pendek, sebut angka dari data)\nPERTANYAAN WAWANCARA YANG MUNGKIN MUNCUL (3 pertanyaan yang memancing dari hasil ini)\nRENCANA LATIHAN 7 HARI (per hari, konkret)\nJangan mengarang angka yang tidak ada di data. Ingat ini tes latihan, bukan diagnosis.`,{modelTier:'default',onText:({text})=>{out.textContent=text}});
+   out.textContent=r.text;res.ai=r.text;await store.put('hasil',res);nb.textContent='Tersimpan bersama hasil ini.'}
+  catch(e){out.textContent='';out.hidden=true;nb.textContent=e.code==='not_granted'?'Izin untuk bertanya ke Claude tidak diberikan.':e.code==='rate_limited'?'Terlalu banyak permintaan. Coba lagi sebentar lagi.':'Analisis gagal: '+(e.message||'')}finally{$('#aib').disabled=false}};
+ $('#aig').onclick=async()=>{if(p.type==='figural'){startGen(I.latih.length?I.latih:Object.keys(RULES));return}
+  const topic=p.type==='papi'||p.type==='cbi'||p.type==='tkp'?'tkp':'tiu';await aiPack(topic,I.celah.concat(I.flag).join(' | '),nb)}}
+async function aiPack(topic,weak,nb){const s=await getSample();if(!s){nb.textContent='Fitur ini hanya berjalan di halaman artifact yang sudah diterbitkan dan saat Anda masuk ke Claude.';return}
+ nb.textContent='Claude sedang menyusun 10 soal…';
+ const spec=topic==='tkp'?'10 soal TKP (situasi kerja di perusahaan pembiayaan/BUMN/instansi pemerintah). Setiap soal punya 5 pilihan dengan bobot 1–5 (tepat satu pilihan berbobot 5, bobot lain boleh berulang). Bentuk: {"t":soal,"o":[5 pilihan],"w":[5 angka],"s":aspek,"e":pembahasan singkat}':'10 soal TIU pilihan ganda (campuran deret angka, aritmetika keuangan seperti bunga/diskon/angsuran, sinonim, antonim, analogi, silogisme) setara psikotes rekrutmen BUMN/CPNS. Bentuk: {"t":soal,"o":[5 pilihan],"k":indeks jawaban benar 0-4,"s":kategori,"e":pembahasan langkah demi langkah}. Hitung ulang setiap jawaban numerik sebelum menulis.';
+ try{const v=await s.json(`Buat ${spec}\nFokuskan pada kelemahan kandidat berikut bila relevan: ${weak||'umum'}.\nBalas HANYA JSON: {"title":judul singkat,"items":[...]}. Bahasa Indonesia.`,{modelTier:'complex'});
+  const items=(v.items||[]).filter(x=>x&&typeof x.t==='string'&&Array.isArray(x.o)&&x.o.length===5&&(topic==='tkp'?Array.isArray(x.w)&&x.w.length===5&&x.w.includes(5):Number.isInteger(x.k)&&x.k>=0&&x.k<5)).map(x=>({t:String(x.t),o:x.o.map(String),k:x.k,w:x.w?.map(Number),s:String(x.s||'Umum'),e:String(x.e||'')}));
+  if(items.length<3)throw{message:'format soal tidak valid'};
+  const pk={id:'ai-'+uid(),title:String(v.title||'Latihan susulan').slice(0,60),sub:`Dibuat Claude · ${items.length} soal · ${new Date().toLocaleDateString('id-ID')}`,type:topic==='tkp'?'tkp':'mcq',time:items.length*60,items,ai:true};
+  EXTRA.push(pk);await store.put('paket',pk);nb.textContent='';modal('Paket baru siap',`"${pk.title}" (${items.length} soal) ditambahkan ke daftar paket.`,[['Nanti'],['Kerjakan sekarang',()=>start(pk,'latihan'),'p']])}
+ catch(e){nb.textContent=e.code==='not_granted'?'Izin untuk bertanya ke Claude tidak diberikan.':'Gagal membuat soal: '+(e.message||'coba lagi')}}
+
+/* ---------- latihan gambar tanpa batas ---------- */
+function startGen(tags,n=10){tags=tags.filter(t=>RULES[t]);if(!tags.length)tags=Object.keys(RULES);const items=Array.from({length:n},(_,i)=>genItem(tags[i%tags.length]));const p={id:'gen-figural',title:'Latihan gambar · '+(tags.length>2?'campuran':tags.join(' & ')),type:'figural',time:n*20,items:[]};start(p,'latihan',items)}
+function genView(){const sel=new Set(LS.get('psi_gen',Object.keys(RULES)));
+ app.innerHTML=`<h1>Latihan gambar tanpa batas</h1><p class="mut" style="max-width:64ch;margin-top:-4px">Soal analogi gambar dibuat acak setiap kali, dengan pola yang sama seperti TIU 5: rotasi, cermin, ukuran, arsiran, tambah/hapus bagian, dan hitungan. Pilih kategori yang ingin dilatih.</p>
+ <div class="hero"><section class="card"><h2>Pilih kategori</h2><div class="filters" id="gt">${Object.keys(RULES).map(t=>`<button data-t="${esc(t)}" class="${sel.has(t)?'on':''}">${esc(t)}</button>`).join('')}</div>
+ <label class="f">Jumlah soal<select id="gn"><option>10</option><option>20</option><option>30</option></select></label><button class="btn p" id="gg" style="width:100%">Mulai latihan</button><p class="note">Mode latihan: pembahasan dan trik tampil setelah menjawab. Target kecepatan 20 detik per soal.</p></section>
+ <section class="card"><h2>Contoh soal</h2><div id="gx"></div><button class="btn" id="gr">Contoh lain</button></section></div>`;
+ const ex=()=>{const it=genItem(pick([...sel].length?[...sel]:Object.keys(RULES)));$('#gx').innerHTML=`<div class="ana">${[it.gen.A,it.gen.B,it.gen.C].map((f,i)=>`<div><div class="lab">${'ABC'[i]}</div><div class="tile">${figSVG(f)}</div></div>`).join('')}<div><div class="lab">Jawaban</div><div class="tile">${figSVG(it.gen.opts[it.key-1])}</div></div></div><p class="small"><b>${esc(it.tag)}:</b> ${esc(it.pola)}</p>`};ex();
+ $('#gt').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;sel.has(t)?sel.delete(t):sel.add(t);b.classList.toggle('on');LS.set('psi_gen',[...sel])};
+ $('#gr').onclick=ex;$('#gg').onclick=()=>startGen([...sel],+$('#gn').value)}
+
+/* ---------- panduan ---------- */
+function guide(){app.innerHTML=`<h1>Trik &amp; panduan</h1><p class="mut" style="max-width:64ch;margin-top:-4px">Ringkasan cara kerja tiap tes dan cara perekrut membacanya.</p>
+ <section class="card gd"><h2>TIU 5 · analogi gambar</h2><p>Pertanyaannya selalu: "A berubah menjadi B dengan aturan apa?" Terapkan aturan yang sama pada C. Urutan baca yang efektif:</p>
+ <div class="rules">${[['1. Bentuk','Apakah bangunnya berganti, bertambah, atau hilang sebagian? (no. 4, 11, 19, 20)'],['2. Jumlah','Hitung sisi, titik, atau garis. (no. 9, 10, 26)'],['3. Arah','Diputar atau dicerminkan? Lacak satu ciri asimetris. (no. 5, 7, 14, 16, 17)'],['4. Ukuran','Membesar, mengecil, atau melebar? (no. 8, 18)'],['5. Isi & bingkai','Arsiran, bingkai dibuang, luar-dalam bertukar. (no. 12, 21, 22, 23)'],['6. Detail kecil','Kepala panah penuh/kosong, ekor di dalam/luar. Di sinilah jebakan. (no. 5, 15, 25)']].map(([a,b])=>`<div><b>${a}</b><p class="small" style="margin:.3em 0 0">${b}</p></div>`).join('')}</div>
+ <h3>Trik waktu</h3><ul><li>Rata-rata 20 detik per soal. Jika 30 detik belum ketemu, tandai ragu dan lanjut.</li><li>Eliminasi dulu: satu aturan yang jelas biasanya menggugurkan 3 pilihan.</li><li>Jangan biarkan kosong. Menebak setelah eliminasi tetap lebih baik dari nol.</li></ul></section>
+ <div class="grid2"><section class="card gd"><h2>PAPI Kostick</h2><p>90 pasang pernyataan; Anda wajib memilih satu. Hasilnya 20 faktor (kebutuhan dan peran kerja) yang dicocokkan dengan profil posisi.</p><ul><li>Tentukan citra posisi sebelum mulai. Marketing: pergaulan (S), target (A), tempo (T). Analis kredit: detail (D), keteraturan (C), perencanaan (R).</li><li>Konsisten. Pernyataan serupa muncul berulang, seperti "bekerja keras" yang muncul 9 kali.</li><li>Hindari pernyataan negatif ("mudah marah", "lamban memutuskan", "cepat lelah") kecuali kedua pilihannya sama-sama negatif.</li><li>Jangan berusaha membuat semua faktor tinggi, karena tidak mungkin dan terbaca tidak alami.</li><li>Tidak ada batas waktu ketat, tetapi kerjakan dengan alur yang mantap (±20–30 menit).</li></ul></section>
+ <section class="card gd"><h2>CBI (Counterproductive Behavior Index)</h2><p>Mengukur risiko perilaku merugikan di kantor: kejujuran, narkoba-alkohol, agresi, penyalahgunaan aset/komputer, pelecehan, dan keandalan.</p><ul><li>Baca pelan kata "tidak", "pernah", "selalu". Satu kata membalik arti.</li><li>"Kebanyakan orang …" mengukur pembenaran. Jawaban amannya Salah.</li><li>Butir "saya tidak pernah …" mengecek kejujuran. Menjawab Benar semuanya terlihat dibuat-buat.</li><li>Pasangan butir dicek konsistensinya (mis. no. 84 "pernah menunda" vs no. 126 "tidak pernah menunda").</li><li>Satu jawaban berisiko di area narkoba, mencuri, atau pelecehan bisa langsung menggugurkan.</li></ul></section></div>
+ <section class="card gd" style="margin-top:20px"><h2>Cara membaca laporan di aplikasi ini</h2><ul><li><b>Merah (⚑)</b>: tanda bahaya yang biasanya langsung diperhatikan perekrut.</li><li><b>Kuning</b>: celah yang menurunkan peringkat, tetapi belum menggugurkan.</li><li><b>Hijau</b>: kekuatan yang bisa Anda angkat saat wawancara.</li><li>Patokan skor (75–80%) adalah patokan latihan. Setiap perusahaan memakai norma sendiri.</li><li>Pemetaan faktor PAPI dan area CBI di sini disusun dari isi pernyataan untuk latihan; lembar penilaian resmi psikolog bisa berbeda.</li></ul></section>`}
+
+/* ---------- riwayat ---------- */
+function hist(){const H=HIST.slice().sort((a,b)=>b.at-a.at);
+ const ser=H.filter(h=>h.pack==='bca-tiu5').slice().reverse();
+ app.innerHTML=`<h1>Riwayat</h1>${ser.length>1?`<section class="card" style="margin-bottom:20px"><h2>Perkembangan TIU 5</h2><div class="bars">${ser.slice(-8).map(h=>bar(new Date(h.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' · '+(h.mode==='ujian'?'ujian':'latihan'),h.sum.p,100,h.sum.p>=80?'var(--ok)':h.sum.p>=60?'var(--ragu)':'var(--bad)',75)).join('')}</div></section>`:''}
+ <section class="card">${H.length?`<div class="scroll"><table class="stack"><thead><tr><th>Tanggal</th><th>Paket</th><th>Mode</th><th>Hasil</th><th></th></tr></thead><tbody>${H.map(h=>{const p=packById(h.pack)||h.packCopy,s=h.sum;const v=p?.type==='papi'?'Profil 20 faktor':p?.type==='cbi'?s.bad.length+' jawaban berisiko':p?.type==='tkp'?s.s+'/'+s.max:s.c+'/'+s.n+' ('+s.p+'%)';return`<tr><td>${new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(h.title)}</td><td>${h.mode==='ujian'?'Ujian':'Latihan'}</td><td>${esc(v)}</td><td><button class="btn" data-o="${esc(h.id)}" style="min-height:38px">Laporan</button> <button class="btn" data-d="${esc(h.id)}" style="min-height:38px" aria-label="Hapus">✕</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">Belum ada hasil. <a href="#beranda">Mulai tes</a>.</p>'}
+ <p class="note">${store.db?'Tersimpan di akun Claude Anda, jadi Claude bisa membaca riwayat ini untuk menyiapkan soal yang relevan.':'Tersimpan di browser ini.'}</p></section>`;
+ app.onclick=async e=>{const o=e.target.closest('[data-o]'),d=e.target.closest('[data-d]');if(o){const r=HIST.find(h=>h.id===o.dataset.o);r&&report(r)}if(d){modal('Hapus hasil ini?','Tidak bisa dibatalkan.',[['Batal'],['Hapus',async()=>{await store.del('hasil',d.dataset.d);HIST=HIST.filter(h=>h.id!==d.dataset.d);hist()},'p']])}}}
+
+/* ---------- bank soal ---------- */
+function bankView(){app.onclick=null;const P=packs();
+ app.innerHTML=`<h1>Bank soal</h1><p class="mut" style="max-width:66ch;margin-top:-4px">Versi bank: ${esc(BANK.version||'-')}. Minta Claude di percakapan untuk menambah paket baru (mis. "tambahkan 30 soal deret angka"). Paket tambahan akan muncul di sini. Anda juga bisa meminta soal langsung dari halaman ini.</p>
+ <div class="grid2" style="margin-top:0"><section class="card"><h2>Paket tersedia</h2><div class="scroll"><table class="stack"><thead><tr><th>Paket</th><th>Jenis</th><th>Soal</th><th></th></tr></thead><tbody>${P.map(p=>`<tr><td><b>${esc(p.title)}</b><br><span class="small mut">${esc(p.sub||'')}</span></td><td>${{figural:'Gambar',papi:'PAPI',cbi:'CBI',mcq:'Pilihan ganda',tkp:'TKP'}[p.type]||esc(p.type)}</td><td class="num">${p.items.length}</td><td>${p.ai?`<button class="btn" data-x="${esc(p.id)}" style="min-height:38px">Hapus</button>`:''}</td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><h2>Minta soal baru ke Claude</h2><label class="f">Topik<select id="bt"><option value="tiu">TIU verbal & numerik (deret, aritmetika keuangan, sinonim, analogi, silogisme)</option><option value="tkp">TKP / sikap kerja</option></select></label><label class="f">Fokus tambahan (opsional)<textarea id="bf" placeholder="mis. soal angsuran dan bunga flat, atau deret dengan pola lompat"></textarea></label><button class="btn p" id="bg" style="width:100%">Buat 10 soal</button><p class="note" id="bn">Soal dibuat Claude dan disimpan sebagai paket baru. Periksa pembahasannya; jika ada yang keliru, laporkan di percakapan.</p>
+ <h3 style="margin-top:20px">Impor paket (JSON)</h3><p class="small mut">Format: {"title":"…","type":"mcq","items":[{"t":"soal","o":["a","b","c","d","e"],"k":0,"s":"kategori","e":"pembahasan"}]}</p><textarea id="bj"></textarea><button class="btn" id="bi">Impor</button></section></div>`;
+ $('#bg').onclick=()=>aiPack($('#bt').value,$('#bf').value,$('#bn'));
+ $('#bi').onclick=async()=>{try{const v=JSON.parse($('#bj').value);const items=(v.items||[]).filter(x=>x.t&&Array.isArray(x.o));if(!items.length)throw 0;const pk={id:'imp-'+uid(),title:String(v.title||'Paket impor'),sub:'Impor · '+items.length+' soal',type:v.type==='tkp'?'tkp':'mcq',time:items.length*60,items:items.map(x=>({t:String(x.t),o:x.o.map(String),k:x.k|0,w:x.w,s:String(x.s||'Umum'),e:String(x.e||'')})),ai:true};EXTRA.push(pk);await store.put('paket',pk);toast('Paket diimpor');bankView()}catch{toast('JSON tidak valid')}};
+ app.onclick=async e=>{const x=e.target.closest('[data-x]');if(!x)return;await store.del('paket',x.dataset.x);EXTRA=EXTRA.filter(p=>p.id!==x.dataset.x);bankView()}}
+
+/* ---------- mulai ---------- */
+(async()=>{try{const r=await fetch('bank.json',{cache:'no-cache'});BANK=await r.json()}catch{app.innerHTML='<p>Bank soal gagal dimuat. Muat ulang halaman.</p>';return}
+ HIST=LS.get('psi_hasil',[]);EXTRA=LS.get('psi_paket',[]);route();
+ await store.init();if(store.db){HIST=await store.list('hasil');EXTRA=await store.list('paket');if(!S||S.done)route()}})();
+}
+</script>
+</body>
+</html>
